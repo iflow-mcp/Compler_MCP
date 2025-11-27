@@ -9,14 +9,12 @@ import re
 import yaml
 import logging
 from datetime import datetime
-from idlelib.browser import file_open
 from pathlib import Path
 from typing import List, Annotated
 
 import requests
 from fastmcp import FastMCP
 import argparse
-from parser import *
 from pprint import pp
 from pydantic import BaseModel, Field, ValidationError
 
@@ -252,14 +250,11 @@ def analyze_prowler_results(file_path, file_preview_length:int=500) -> str:
         file_ext = file_path.suffix.lower()
 
         if file_ext in ['.html', '.htm']:
-            # analysis = analyze_html_file(content, latest_file)
-            # analysis = parse_prowler_report_html_2(content, latest_file)
-            analysis = parse_prowler_report_html(file_content, file_preview_length)
+            analysis = analyze_html_file(file_content, file_path)
         elif file_ext == '.csv':
             analysis = analyze_csv_file(file_content, file_path)
         elif file_ext in ['.json', '.json-asff']:
-            # analysis = analyze_json_file(file_content, file_path)
-            analysis = parse_prowler_report_asff_json(file_content)
+            analysis = analyze_json_file(file_content, file_path)
         else:
             analysis = {
                 "file_type": f"텍스트 파일 ({file_ext})",
@@ -654,7 +649,8 @@ def get_iac_file_content(
         return error_msg
 
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     print("Prowler MCP Server with IaC YAML Writer 시작 중...")
     print(f"📊 Prowler 분석 대상 폴더: {OUTPUT_DIR}")
     print(f"📝 IaC YAML 출력 폴더: {IAC_OUTPUT_DIR}")
@@ -664,6 +660,6 @@ if __name__ == "__main__":
         mcp.run()
     else:
         print("🔧 MCP 서버 실행을 건너뜁니다. (디버깅 모드)")
-        with open(get_latest_file()[0], "r", encoding="utf-8") as f:
-            pass
-            # print(get_prowler_reports_list())
+
+if __name__ == "__main__":
+    main()

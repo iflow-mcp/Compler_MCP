@@ -1,10 +1,15 @@
 [project]
-name = "project-compler"
+name = "iflow-mcp_compler-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "Compler MCP explains Prowler results via Claude Desktop"
 requires-python = ">=3.12"
 dependencies = [
     "bs4>=0.0.2",
     "fastmcp>=2.10.6",
     "requests>=2.32.4",
+    "pyyaml>=6.0.0",
+    "pydantic>=2.0.0",
 ]
+
+[project.scripts]
+compler-mcp = "src.prowler_mcp_server:main"
